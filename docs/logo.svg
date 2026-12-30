@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="burrow logo">
+  <rect width="256" height="256" rx="56" fill="#04211f"/>
+  <circle cx="128" cy="132" r="64" fill="none" stroke="#14b8a6" stroke-width="16"/>
+  <circle cx="128" cy="132" r="20" fill="#5eead4"/>
+  <path d="M128 48 V88 M80 64 L98 96 M176 64 L158 96" stroke="#14b8a6" stroke-width="12" stroke-linecap="round"/>
+</svg>

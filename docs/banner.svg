@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-label="burrow — the durable rabbit harness">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#04211f"/>
+      <stop offset="1" stop-color="#0b1220"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#14b8a6"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="240" rx="18" fill="url(#bg)"/>
+  <g opacity="0.2" stroke="#14b8a6" stroke-width="1.5" fill="none">
+    <path d="M0 190 C 180 160, 320 200, 520 175 S 850 145, 1200 185"/>
+    <path d="M0 160 C 210 130, 340 165, 530 140 S 860 110, 1200 145"/>
+    <path d="M0 220 C 220 195, 380 225, 560 205 S 870 180, 1200 210"/>
+  </g>
+  <g transform="translate(64 62)">
+    <circle cx="24" cy="24" r="24" fill="none" stroke="url(#line)" stroke-width="7"/>
+    <circle cx="24" cy="24" r="8" fill="#5eead4"/>
+    <path d="M24 34 V48 M12 24 H0 M36 24 H48" stroke="url(#line)" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="140" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="64" font-weight="700" fill="#f0fdfa">burrow</text>
+  <text x="142" y="148" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="22" fill="#cbd5e1">The durable rabbit harness — task queue, journaled steps, resumable after eviction.</text>
+  <text x="142" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#14b8a6">Cloudflare Workers · Agents SDK · Durable Objects · SSE</text>
+</svg>

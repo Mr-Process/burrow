@@ -1,9 +1,9 @@
 {
-  "name": "harness-worker",
+  "name": "burrow",
   "version": "0.1.0",
   "private": true,
-  "description": "Rabbit harness worker: a durable agent loop on Cloudflare Workers for rabbits (Novaterra Ventures LLC)",
-  "license": "UNLICENSED",
+  "description": "burrow \u2014 the durable rabbit harness: task queue, journaled steps and resumable agent loop on Cloudflare Workers (NovaTerra Ventures LLC)",
+  "license": "MIT",
   "author": "Novaterra Ventures LLC",
   "scripts": {
     "dev": "wrangler dev",

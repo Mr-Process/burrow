@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600" role="img" aria-label="burrow architecture: clients POST /tasks; the Worker sends the task to the RabbitHarness Durable Object; the harness runs the agent loop through the Tasks lifecycle with journaled model and tool steps, stores the session and stream in SQLite, and streams events over SSE.">
+  <rect width="1100" height="600" fill="#ffffff"/>
+  <text x="40" y="52" font-family="ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="700" fill="#04211f">burrow architecture</text>
+  <text x="40" y="78" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#64748b">One RabbitHarness Durable Object per rabbit; the Worker is the HTTP front door.</text>
+
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#04211f">
+    <rect x="40" y="140" width="230" height="90" rx="12" fill="#f0fdfa" stroke="#14b8a6" stroke-width="2"/>
+    <text x="60" y="174" font-weight="700">Client</text>
+    <text x="60" y="198" font-size="13" fill="#475569">POST /tasks { goal }</text>
+    <text x="60" y="216" font-size="13" fill="#475569">GET /tasks/:id/report</text>
+
+    <rect x="340" y="130" width="280" height="130" rx="14" fill="#04211f"/>
+    <text x="364" y="170" font-weight="700" fill="#f0fdfa" font-size="18">Worker</text>
+    <text x="364" y="198" font-size="13" fill="#cbd5e1">isAuthorized (HARNESS_TOKEN)</text>
+    <text x="364" y="218" font-size="13" fill="#cbd5e1">routes /tasks, /tasks/:id, /stream</text>
+    <text x="364" y="238" font-size="13" fill="#cbd5e1">forwards SSE request to the DO</text>
+
+    <rect x="690" y="120" width="370" height="390" rx="14" fill="#0b2b29" stroke="#14b8a6" stroke-width="2"/>
+    <text x="716" y="160" font-weight="700" fill="#f0fdfa" font-size="18">RabbitHarness (Durable Object)</text>
+    <text x="716" y="186" font-size="13" fill="#5eead4">Agents SDK lifecycle on DO SQLite</text>
+    <text x="716" y="214" font-size="13" fill="#cbd5e1">Sessions — transcript (system, user, tool, assistant)</text>
+    <text x="716" y="236" font-size="13" fill="#cbd5e1">Tasks — queue + journal; run@v1 loop</text>
+    <text x="716" y="258" font-size="13" fill="#cbd5e1">Streams — one durable event stream per task</text>
+    <text x="716" y="280" font-size="13" fill="#cbd5e1">Lifecycle — alarm-driven wake to finish work</text>
+    <rect x="716" y="302" width="318" height="88" rx="10" fill="#04211f"/>
+    <text x="732" y="328" font-size="13" fill="#5eead4">step.do("model:i") → model call</text>
+    <text x="732" y="350" font-size="13" fill="#5eead4">step.do("tool:i:&lt;id&gt;") → tool call</text>
+    <text x="732" y="372" font-size="13" fill="#94a3b8">memoized; replays after eviction</text>
+    <text x="716" y="424" font-size="13" fill="#cbd5e1">Models: stub · OpenAI-compatible · Workers AI</text>
+    <text x="716" y="446" font-size="13" fill="#cbd5e1">Tools: text_stats · word_count · echo · now</text>
+    <text x="716" y="468" font-size="13" fill="#cbd5e1">          rail_invoke → warren capability rail</text>
+    <text x="716" y="494" font-size="13" fill="#5eead4">events: queued · tool · final · error</text>
+  </g>
+
+  <g stroke="#14b8a6" stroke-width="2.5" fill="none" marker-end="url(#a)">
+    <path d="M270 185 H 338"/>
+    <path d="M620 185 H 688"/>
+    <path d="M880 512 V 560 H 160 V 240"/>
+  </g>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#14b8a6"/>
+    </marker>
+  </defs>
+  <text x="40" y="584" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#64748b">report shape: { run: { taskId, goal, status, outcome, finalText, model, toolCalls, steps[] }, snapshot }</text>
+</svg>
