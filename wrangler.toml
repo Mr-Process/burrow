@@ -1,0 +1,25 @@
+name = "harness-worker"
+main = "src/index.ts"
+account_id = "30bc0a962563cac51e0396d63c1ad0f2"
+upload_source_maps = true
+compatibility_date = "2026-12-28"
+compatibility_flags = [ "nodejs_compat" ]
+workers_dev = true
+
+[observability]
+enabled = true
+
+[ai]
+binding = "AI"
+
+[vars]
+HARNESS_MODEL = "@cf/deepseek-ai/deepseek-v4.1-flash-1214"
+HARNESS_MAX_STEPS = "8"
+
+[[durable_objects.bindings]]
+name = "RABBIT_HARNESS"
+class_name = "RabbitHarness"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = [ "RabbitHarness" ]

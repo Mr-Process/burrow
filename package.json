@@ -1,0 +1,25 @@
+{
+  "name": "harness-worker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Rabbit harness worker: a durable agent loop on Cloudflare Workers for rabbits (Novaterra Ventures LLC)",
+  "license": "UNLICENSED",
+  "author": "Novaterra Ventures LLC",
+  "scripts": {
+    "dev": "wrangler dev",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "tsc --noEmit && vitest run",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "agents": "^0.38.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.9.1",
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.0",
+    "wrangler": "^4.177.0"
+  },
+  "type": "module"
+}
